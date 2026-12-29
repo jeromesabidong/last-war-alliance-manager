@@ -11,12 +11,54 @@ npm run lint
 npm run build
 ```
 
+## Local database
+
+MongoDB runs in Docker, so start OrbStack (or another Docker runtime) first.
+
+```bash
+npm run db:up      # start and wait until ready
+npm run db:logs    # follow the logs
+npm run db:down    # stop; data is kept
+```
+
+It listens on `localhost:27017` with no password and accepts connections from this computer only.
+Data is kept in Docker volumes. To delete it, run `docker compose -f _docker/compose.yaml down -v`.
+
+## Migrations
+
+Migrations in `migrations/` own every change to the database structure. They run against `MONGODB_URI` from the shell or `.env.local`.
+
+```bash
+npm run migrate:create add-members   # new migration file
+npm run migrate:status               # applied and pending
+npm run migrate:up                   # apply pending
+npm run migrate:down                 # revert the last one
+```
+
+- Never edit a migration that has run outside your computer. Add a new one.
+- `migrate:down` can delete data. Back up production first.
+
+## Tests
+
+```bash
+npm run db:up        # tests need the local database
+npm test
+npm run test:watch
+```
+
+Model tests sit beside the model (`src/models/settings.test.ts`). Each file gets its own temporary database, built by the real migrations, so tests never touch your local data. Set `TEST_MONGODB_URI` to use another server.
+
 ## Structure
 
+- `migrations` – database migrations
+- `_docker` – local MongoDB setup
 - `src/app` – routes (dashboard, members, events, resources)
 - `src/components` – shared UI
 - `src/components/ui` – shadcn components
 - `src/hooks` – shared React hooks
+- `test` – shared test helpers
+- `src/data` – server-only functions that read and write data; pages and actions use these
+- `src/models` – Mongoose models, used only by `src/data`
 - `src/lib` – shared helpers and config
 
 ## UI

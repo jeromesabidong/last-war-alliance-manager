@@ -1,0 +1,23 @@
+# Local MongoDB for development. Production uses MongoDB Atlas.
+name: last-war-alliance-manager
+
+services:
+  mongodb:
+    # Keep the major version in step with the Atlas cluster.
+    image: mongodb/mongodb-atlas-local:8.0.40
+    # The replica set needs a fixed hostname.
+    hostname: mongodb
+    environment:
+      DO_NOT_TRACK: "1"
+    ports:
+      # No password is set, so only this computer may connect.
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - db:/data/db
+      - configdb:/data/configdb
+      - mongot:/data/mongot
+
+volumes:
+  db:
+  configdb:
+  mongot:

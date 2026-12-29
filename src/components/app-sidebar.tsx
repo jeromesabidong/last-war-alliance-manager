@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 import { logout } from "@/app/login/actions";
 import {
   Sidebar,
@@ -15,12 +16,12 @@ import {
 } from "@/components/ui/sidebar";
 import { NAV_ITEMS } from "@/lib/nav";
 
-export function AppSidebar() {
+export function AppSidebar({ allianceName }: { allianceName: ReactNode }) {
   const pathname = usePathname();
   const { setOpenMobile } = useSidebar();
   return (
     <Sidebar>
-      <SidebarHeader className="px-4 pt-4 text-lg font-bold">Last War Alliance</SidebarHeader>
+      <SidebarHeader className="px-4 pt-4 text-lg font-bold">{allianceName}</SidebarHeader>
       <SidebarContent>
         <nav aria-label="Main" className="p-2">
           <SidebarMenu className="gap-1">

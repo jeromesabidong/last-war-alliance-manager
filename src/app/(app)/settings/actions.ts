@@ -1,8 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { updateDuelDay } from "@/data/duel-days";
 import { saveSettings } from "@/data/settings";
+import { parseDuelDay, type DuelDayErrors, type DuelDayValues } from "@/lib/alliance-duel";
 import { requireSession } from "@/lib/auth";
+import { WEEKDAYS } from "@/lib/time";
 
 export type SettingsFormState = {
   values: { allianceName: string; serverNumber: string };
@@ -37,5 +40,47 @@ export async function updateSettings(
 
   // The alliance name is in the layout, so refresh every page.
   revalidatePath("/", "layout");
+  return { values, saved: true };
+}
+
+export type DuelDayFormState = {
+  values: DuelDayValues;
+  errors?: DuelDayErrors & { form?: string };
+  saved?: boolean;
+};
+
+export async function saveDuelDay(
+  _prev: DuelDayFormState,
+  formData: FormData,
+): Promise<DuelDayFormState> {
+  await requireSession();
+
+  const text = (name: string) => String(formData.get(name) ?? "");
+  const values: DuelDayValues = {
+    theme: text("theme"),
+    points: text("points"),
+    prepare: text("prepare"),
+    steps: text("steps"),
+    warning: text("warning"),
+    event: text("event"),
+    startHour: text("startHour"),
+    endHour: text("endHour"),
+  };
+
+  const weekday = WEEKDAYS.find((day) => day === formData.get("weekday"));
+  if (!weekday) return { values, errors: { form: "Choose a day from Monday to Sunday." } };
+
+  const result = parseDuelDay(values);
+  if ("errors" in result) return { values, errors: result.errors };
+
+  try {
+    await updateDuelDay({ weekday, ...result.details });
+  } catch (error) {
+    console.error("Saving a duel day failed", error);
+    return { values, errors: { form: "Changes not saved. The database is unavailable. Try again." } };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/settings");
   return { values, saved: true };
 }

@@ -1,6 +1,7 @@
 import { AllianceName } from "@/components/alliance-name";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { Toaster } from "@/components/ui/toast";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
@@ -16,6 +17,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         </header>
         <main className="flex-1 p-4 md:p-8">{children}</main>
       </div>
+      <Toaster />
     </SidebarProvider>
   );
 }

@@ -129,6 +129,10 @@
   html {
     @apply font-sans;
   }
+  /* One icon weight everywhere, light enough to sit beside small labels. */
+  .lucide {
+    stroke-width: 1.5;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

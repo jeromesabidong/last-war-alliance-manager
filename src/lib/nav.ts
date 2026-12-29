@@ -1,7 +1,9 @@
+import { CalendarDays, LayoutDashboard, Package, Settings, Users } from "lucide-react";
+
 export const NAV_ITEMS = [
-  { href: "/", label: "Dashboard" },
-  { href: "/members", label: "Members" },
-  { href: "/events", label: "Events" },
-  { href: "/resources", label: "Resources" },
-  { href: "/settings", label: "Settings" },
+  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/members", label: "Members", icon: Users },
+  { href: "/events", label: "Events", icon: CalendarDays },
+  { href: "/resources", label: "Resources", icon: Package },
+  { href: "/settings", label: "Settings", icon: Settings },
 ] as const;

@@ -91,7 +91,7 @@ Seven equal, joined segments, Monday to Sunday, each showing the day and its All
 - Add shadcn components to `src/components/ui`. Put app-specific compositions in `src/components`.
 - Check shadcn before building a control or adding another UI library.
 - Change appearance through tokens or variants, not one-off class overrides.
-- Use Lucide icons at 16 or 20 px. An icon-only button needs an accessible name.
+- Use Lucide icons at 16 or 20 px. Text buttons and navigation items start with one. An icon-only button needs an accessible name.
 
 | Need | Use |
 | --- | --- |
@@ -99,8 +99,12 @@ Seven equal, joined segments, Monday to Sunday, each showing the day and its All
 | Other actions | `Button`, `outline` or `ghost` |
 | Removal | `Button`, `destructive`, confirmed with `AlertDialog` |
 | Form field | `Input` with a visible `Label`; a placeholder is not a label |
+| List of short texts in a form | `Textarea` with one item per line |
+| Choosing a member | `MemberCombobox`, which searches the roster by name |
+| Days of a month | `Calendar`; on phones, show icons in the days and the names in a list below |
 | Roster and contributions | `Table`; on phones, show the name and the one figure that matters |
 | Rank (R1 to R5) | `Badge`, `outline`, always showing the text |
+| Result of an action | `showToast(message)`, or `showToast(message, "error")`; field errors stay beside the field |
 | Loading | `Skeleton` in the shape of the content |
 
 ## Motion

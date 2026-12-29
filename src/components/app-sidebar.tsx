@@ -1,5 +1,6 @@
 "use client";
 
+import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -25,7 +26,7 @@ export function AppSidebar({ allianceName }: { allianceName: ReactNode }) {
       <SidebarContent>
         <nav aria-label="Main" className="p-2">
           <SidebarMenu className="gap-1">
-            {NAV_ITEMS.map(({ href, label }) => {
+            {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
               const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
               return (
                 <SidebarMenuItem key={href}>
@@ -39,6 +40,7 @@ export function AppSidebar({ allianceName }: { allianceName: ReactNode }) {
                       />
                     }
                   >
+                    <Icon aria-hidden />
                     {label}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -49,7 +51,10 @@ export function AppSidebar({ allianceName }: { allianceName: ReactNode }) {
       </SidebarContent>
       <SidebarFooter>
         <form action={logout}>
-          <SidebarMenuButton type="submit">Log out</SidebarMenuButton>
+          <SidebarMenuButton type="submit">
+            <LogOut aria-hidden />
+            Log out
+          </SidebarMenuButton>
         </form>
       </SidebarFooter>
     </Sidebar>

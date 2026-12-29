@@ -1,14 +1,25 @@
 "use client";
 
+import { Save } from "lucide-react";
 import { useActionState } from "react";
+import { FieldError } from "@/components/field-error";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { showToast } from "@/lib/toast";
 import { updateSettings, type SettingsFormState } from "./actions";
 
 export function SettingsForm({ initialValues }: { initialValues: SettingsFormState["values"] }) {
-  const [state, action, pending] = useActionState(updateSettings, { values: initialValues });
-  const { values, errors, saved } = state;
+  const [state, action, pending] = useActionState(
+    async (prev: SettingsFormState, formData: FormData) => {
+      const next = await updateSettings(prev, formData);
+      if (next.saved) showToast("Settings saved.");
+      if (next.errors?.form) showToast(next.errors.form, "error");
+      return next;
+    },
+    { values: initialValues },
+  );
+  const { values, errors } = state;
   return (
     <form action={action} noValidate className="flex max-w-sm flex-col gap-4">
       <div className="flex flex-col gap-2">
@@ -41,24 +52,10 @@ export function SettingsForm({ initialValues }: { initialValues: SettingsFormSta
         />
         <FieldError id="serverNumber-error" message={errors?.serverNumber} />
       </div>
-      <div className="flex flex-col gap-2">
-        <Button type="submit" disabled={pending} className="self-start">
-          {pending ? "Saving…" : "Save settings"}
-        </Button>
-        <p role="status" className="text-sm text-muted-foreground">
-          {saved && !pending && "Settings saved."}
-        </p>
-        <FieldError id="form-error" message={errors?.form} />
-      </div>
+      <Button type="submit" disabled={pending} className="self-start">
+        <Save data-icon="inline-start" aria-hidden />
+        {pending ? "Saving…" : "Save settings"}
+      </Button>
     </form>
-  );
-}
-
-function FieldError({ id, message }: { id: string; message?: string }) {
-  if (!message) return null;
-  return (
-    <p id={id} role="alert" className="text-sm text-destructive">
-      {message}
-    </p>
   );
 }

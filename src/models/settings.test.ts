@@ -71,6 +71,7 @@ describe("settings collection rules", () => {
     ["server number 0", { serverNumber: 0 }],
     ["a negative server number", { serverNumber: -1 }],
     ["a fractional server number", { serverNumber: 1.5 }],
+    ["a save week that is not a date", { saveWeek: "yes" }],
   ])("reject %s", async (_case, change) => {
     await expect(
       SettingsModel.create([{ ...valid, ...change }], { validateBeforeSave: false }),

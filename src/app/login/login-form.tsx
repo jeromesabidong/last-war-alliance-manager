@@ -1,5 +1,6 @@
 "use client";
 
+import { LogIn } from "lucide-react";
 import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,6 +30,7 @@ export function LoginForm() {
         )}
       </div>
       <Button type="submit" disabled={pending}>
+        <LogIn data-icon="inline-start" aria-hidden />
         {pending ? "Signing in…" : "Sign in"}
       </Button>
     </form>

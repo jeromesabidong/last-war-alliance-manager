@@ -20,7 +20,7 @@ import { NAV_ITEMS } from "@/lib/nav";
 export function AppSidebar({ allianceName }: { allianceName: ReactNode }) {
   return (
     <Sidebar>
-      <SidebarHeader className="px-4 pt-4 text-lg font-bold">{allianceName}</SidebarHeader>
+      <SidebarHeader className="px-4 pt-4 text-lg font-semibold">{allianceName}</SidebarHeader>
       <SidebarContent>
         <nav aria-label="Main" className="p-2">
           {/* The path of a dynamic page is not known when its shell is prerendered. */}

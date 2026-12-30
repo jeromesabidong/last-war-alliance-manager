@@ -81,6 +81,7 @@ export async function saveDuelDay(
   }
 
   revalidatePath("/");
+  revalidatePath("/events");
   revalidatePath("/settings");
   return { values, saved: true };
 }

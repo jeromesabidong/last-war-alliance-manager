@@ -27,9 +27,17 @@ export function MemberDialog({ member }: { member?: Member }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       {member ? (
-        <DialogTrigger render={<Button variant="outline" />}>
-          <Pencil data-icon="inline-start" aria-hidden />
-          Edit<span className="sr-only"> {member.name}</span>
+        <DialogTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={`Edit ${member.name}`}
+              className="text-muted-foreground"
+            />
+          }
+        >
+          <Pencil aria-hidden />
         </DialogTrigger>
       ) : (
         <DialogTrigger render={<Button />}>

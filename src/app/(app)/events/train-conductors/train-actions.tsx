@@ -92,15 +92,23 @@ export function TrainActions({
   return (
     <div
       className={cn(
-        "flex flex-col gap-2 border-t bg-background py-4",
+        "flex flex-col gap-2 border-t bg-background py-2",
         selected.length > 0 && "sticky bottom-0 z-20",
       )}
     >
-      <p role="status">
-        {selected.length === 0
-          ? "No days selected. Select a day to use these actions."
-          : `${selected.length} of ${MAX_TRAIN_DAYS} days selected`}
-      </p>
+      <div className="flex min-h-11 items-center justify-between gap-4 md:min-h-9">
+        <p role="status">
+          {selected.length === 0
+            ? "Select a day to use these actions"
+            : `${selected.length} of ${MAX_TRAIN_DAYS} days selected`}
+        </p>
+        {selected.length > 0 && (
+          <Button variant="ghost" disabled={pending} onClick={onClear}>
+            <X data-icon="inline-start" aria-hidden />
+            Clear selection
+          </Button>
+        )}
+      </div>
       {/* Always shown, so people can see what is possible before they select a day. */}
       <div className="flex flex-wrap gap-2">
         <Button
@@ -141,16 +149,12 @@ export function TrainActions({
           Undo pass
         </Button>
         <Button
-          variant="destructive"
+          variant="destructive-ghost"
           disabled={pending || assigned.length === 0}
           onClick={() => setOpen("remove")}
         >
           <Trash2 data-icon="inline-start" aria-hidden />
           Remove conductors
-        </Button>
-        <Button variant="ghost" disabled={pending || selected.length === 0} onClick={onClear}>
-          <X data-icon="inline-start" aria-hidden />
-          Clear selection
         </Button>
       </div>
 

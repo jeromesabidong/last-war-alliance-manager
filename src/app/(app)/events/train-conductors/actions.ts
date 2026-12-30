@@ -92,6 +92,7 @@ export async function changeTrainDays(change: TrainChange): Promise<{ error?: st
   revalidatePath("/events/train-conductors");
   // The dashboard shows this week's conductors.
   revalidatePath("/");
+  revalidatePath("/events");
   // The train conductor tracker follows the calendar.
   revalidatePath("/trackers");
   revalidatePath("/trackers/[id]", "page");

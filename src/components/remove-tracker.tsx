@@ -24,10 +24,11 @@ export function RemoveTracker({
           <Button
             variant="ghost"
             size="icon"
+            className="text-muted-foreground"
             aria-label={`Remove ${tracker.name} from ${member.name}`}
           />
         ) : (
-          <Button variant="destructive" className="self-start" />
+          <Button variant="destructive-ghost" className="self-start" />
         )
       }
       title="Remove tracker?"

@@ -24,7 +24,7 @@ export function TrackerDates({
   const { pending, save } = useTrackerChange(member.id);
   return (
     <section>
-      <h3 className="font-bold">Dates</h3>
+      <h3 className="font-semibold">Dates</h3>
       {dates.length === 0 ? (
         <span className="text-muted-foreground">No dates logged.</span>
       ) : (

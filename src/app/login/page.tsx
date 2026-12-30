@@ -7,9 +7,9 @@ export default function LoginPage() {
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>
-            <h1 className="text-title font-bold">Last War Alliance Manager</h1>
+            <h1 className="text-title font-semibold">Last War Alliance Manager</h1>
           </CardTitle>
-          <CardDescription>Enter the alliance password to continue.</CardDescription>
+          <CardDescription>Enter the alliance password to continue</CardDescription>
         </CardHeader>
         <CardContent>
           <LoginForm />

@@ -1,26 +1,19 @@
-import { PiggyBank } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { SaveWeekForm } from "@/components/save-week-form";
-import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getSettings, type Settings } from "@/data/settings";
 import { requireSession } from "@/lib/auth";
 import { serverWeek } from "@/lib/time";
 
-export function SaveWeekCard({ className }: { className?: string }) {
+export function SaveWeek() {
   return (
-    <Card className={className}>
-      <CardContent>
-        <h2 className="flex items-center gap-2 text-muted-foreground">
-          <PiggyBank className="size-4 shrink-0" aria-hidden />
-          Save week
-        </h2>
-        <Suspense fallback={<SaveWeekSkeleton />}>
-          <SavedSaveWeek />
-        </Suspense>
-      </CardContent>
-    </Card>
+    <section>
+      <h2 className="text-sm text-muted-foreground">Save week</h2>
+      <Suspense fallback={<SaveWeekSkeleton />}>
+        <SavedSaveWeek />
+      </Suspense>
+    </section>
   );
 }
 
@@ -51,9 +44,8 @@ async function SavedSaveWeek() {
 function SaveWeekSkeleton() {
   return (
     <div aria-hidden>
-      <Skeleton className="h-8 w-20" />
+      <Skeleton className="h-7 w-28" />
       <Skeleton className="mt-1 h-4 w-28" />
-      <Skeleton className="mt-4 h-11 w-36 md:h-9" />
     </div>
   );
 }

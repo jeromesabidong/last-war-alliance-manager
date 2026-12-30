@@ -71,7 +71,7 @@ Nothing goes below 14 px. Use sentence case everywhere, keep prose under 70 char
 │ Dashboard │ Dashboard                                │
 │ Members   │ ┌─────┬─────┬─────┬─────┬─────┬─────┬───┐ │
 │ Events    │ │ Mon │ Tue │▓Wed▓│ Thu │ Fri │ Sat │Sun│ │
-│ Resources │ └─────┴─────┴─────┴─────┴─────┴─────┴───┘ │
+│ Trackers  │ └─────┴─────┴─────┴─────┴─────┴─────┴───┘ │
 │           │ Needs attention                          │
 │ Log out   │ Member                 Power   Last seen │
 └───────────┴──────────────────────────────────────────┘
@@ -104,6 +104,8 @@ Seven equal, joined segments, Monday to Sunday, each showing the day and its All
 | Days of a month | `Calendar`; on phones, show icons in the days and the names in a list below |
 | Roster and contributions | `Table`; on phones, show the name and the one figure that matters |
 | Rank (R1 to R5) | `Badge`, `outline`, always showing the text |
+| Choosing one of a few icons | `ToggleGroup`, `outline`, size `icon`, with the chosen name in words |
+| Tracker kind | The word "Positive", "Negative" or "Generic" with its icon; no status color |
 | Result of an action | `showToast(message)`, or `showToast(message, "error")`; field errors stay beside the field |
 | Loading | `Skeleton` in the shape of the content |
 

@@ -7,7 +7,7 @@ import { MemberRoster } from "./member-roster";
 export default function MembersPage() {
   return (
     <>
-      <PageHeader title="Members" description="Your roster by role. R5 are alliance officials." />
+      <PageHeader title="Members" description="Your roster by role. R5 are alliance officials. Open a member to log their trackers." />
       <Suspense fallback={<MemberRosterSkeleton />}>
         <MembersContent />
       </Suspense>

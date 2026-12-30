@@ -1,9 +1,11 @@
 import "server-only";
+import mongoose, { type ClientSession } from "mongoose";
+import { syncConductorTracker } from "@/data/conductor-tracker";
+import { requireMembers } from "@/data/members";
 import { requireSession } from "@/lib/auth";
 import { monthWeeks } from "@/lib/calendar";
 import { connectDb } from "@/lib/db";
 import type { TrainAssignment, TrainPass, TrainSpot } from "@/lib/train";
-import { MemberModel } from "@/models/member";
 import { TrainDayModel } from "@/models/train-day";
 
 export type Conductor = {
@@ -128,16 +130,21 @@ export async function swapConductors(a: TrainSpot, b: TrainSpot): Promise<boolea
 export async function undoPass(dates: string[]): Promise<void> {
   await requireSession();
   await connectDb();
-  await TrainDayModel.updateMany(
-    { _id: { $in: dates } },
-    { $unset: { "conductors.$[].passedTo": "" } },
+  await changeDays(dates, (session) =>
+    TrainDayModel.updateMany(
+      { _id: { $in: dates } },
+      { $unset: { "conductors.$[].passedTo": "" } },
+      { session },
+    ),
   );
 }
 
 export async function removeConductors(dates: string[]): Promise<void> {
   await requireSession();
   await connectDb();
-  await TrainDayModel.deleteMany({ _id: { $in: dates } });
+  await changeDays(dates, (session) =>
+    TrainDayModel.deleteMany({ _id: { $in: dates } }, { session }),
+  );
 }
 
 type Doc = { _id: string; conductors: { member: unknown; passedTo?: unknown }[] };
@@ -155,27 +162,31 @@ async function findDays(dates: string[]) {
   return new Map(docs.map(toTrainDay).map(({ date, conductors }) => [date, conductors]));
 }
 
-async function saveDays(days: TrainDay[]) {
-  await TrainDayModel.bulkWrite(
-    days.map(({ date, conductors }) => ({
-      updateOne: {
-        filter: { _id: date },
-        update: {
-          $set: {
-            conductors: conductors.map(({ memberId, passedTo }) => ({
-              member: memberId,
-              ...(passedTo && { passedTo }),
-            })),
-          },
-        },
-        upsert: true,
-      },
-    })),
-  );
+/** Changes the calendar and the train conductor tracker together, or neither if one fails. */
+async function changeDays(dates: string[], write: (session: ClientSession) => Promise<unknown>) {
+  await mongoose.connection.transaction(async (session) => {
+    await write(session);
+    await syncConductorTracker(dates, session);
+  });
 }
 
-async function requireMembers(memberIds: string[]) {
-  const ids = [...new Set(memberIds)];
-  if ((await MemberModel.countDocuments({ _id: { $in: ids } })) !== ids.length)
-    throw new Error("The member does not exist");
+async function saveDays(days: TrainDay[]) {
+  const updates = days.map(({ date, conductors }) => ({
+    updateOne: {
+      filter: { _id: date },
+      update: {
+        $set: {
+          conductors: conductors.map(({ memberId, passedTo }) => ({
+            member: memberId,
+            ...(passedTo && { passedTo }),
+          })),
+        },
+      },
+      upsert: true,
+    },
+  }));
+  await changeDays(
+    days.map(({ date }) => date),
+    (session) => TrainDayModel.bulkWrite(updates, { session }),
+  );
 }

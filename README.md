@@ -52,7 +52,7 @@ Model tests sit beside the model (`src/models/settings.test.ts`). Each file gets
 
 - `migrations` – database migrations
 - `_docker` – local MongoDB setup
-- `src/app` – routes (dashboard, members, events, resources)
+- `src/app` – routes (dashboard, members, events, trackers)
 - `src/components` – shared UI
 - `src/components/ui` – shadcn components
 - `src/hooks` – shared React hooks

@@ -1,12 +1,11 @@
 import "server-only";
+import { writeUnique } from "@/data/write-unique";
 import { requireSession } from "@/lib/auth";
 import { connectDb } from "@/lib/db";
 import type { Role } from "@/lib/roles";
 import { MemberModel } from "@/models/member";
 
 export type Member = { id: string; name: string; role: Role };
-
-const DUPLICATE_KEY = 11000;
 
 /** Highest role first, then by name. */
 export async function getMembers(): Promise<Member[]> {
@@ -23,14 +22,14 @@ export async function getMembers(): Promise<Member[]> {
 export async function addMember({ name, role }: Omit<Member, "id">): Promise<boolean> {
   await requireSession();
   await connectDb();
-  return writeUniqueName(() => MemberModel.create({ name, role }));
+  return writeUnique(() => MemberModel.create({ name, role }));
 }
 
 /** Returns false if another member already has this name, ignoring case. */
 export async function updateMember({ id, name, role }: Member): Promise<boolean> {
   await requireSession();
   await connectDb();
-  return writeUniqueName(async () => {
+  return writeUnique(async () => {
     const { matchedCount } = await MemberModel.updateOne(
       { _id: id },
       { $set: { name, role } },
@@ -40,13 +39,9 @@ export async function updateMember({ id, name, role }: Member): Promise<boolean>
   });
 }
 
-/** Runs a write and returns false if the unique index on names rejects it. */
-async function writeUniqueName(write: () => Promise<unknown>): Promise<boolean> {
-  try {
-    await write();
-    return true;
-  } catch (error) {
-    if ((error as { code?: unknown }).code === DUPLICATE_KEY) return false;
-    throw error;
-  }
+/** Throws unless every id belongs to a member. For other data functions, once connected. */
+export async function requireMembers(memberIds: string[]): Promise<void> {
+  const ids = [...new Set(memberIds)];
+  if ((await MemberModel.countDocuments({ _id: { $in: ids } })) !== ids.length)
+    throw new Error("The member does not exist");
 }

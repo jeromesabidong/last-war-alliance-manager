@@ -1,6 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { MemberDialog } from "@/components/member-dialog";
 import {
@@ -118,7 +119,14 @@ function MemberTable({ members }: { members: Member[] }) {
       <TableBody>
         {members.map((member) => (
           <TableRow key={member.id}>
-            <TableCell className="w-full wrap-anywhere whitespace-normal">{member.name}</TableCell>
+            <TableCell className="w-full whitespace-normal">
+              <Link
+                href={`/members/${member.id}`}
+                className="flex min-h-11 items-center rounded-sm wrap-anywhere text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 md:min-h-9"
+              >
+                {member.name}
+              </Link>
+            </TableCell>
             <TableCell>
               <MemberDialog member={member} />
             </TableCell>

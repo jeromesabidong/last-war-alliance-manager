@@ -1,6 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { addMember, getMembers } from "@/data/members";
 import {
+  attachTracker,
+  changeDate,
+  deleteTracker,
+  getTracker,
+  removeTracker,
+  trackMembers,
+  updateTracker,
+} from "@/data/trackers";
+import {
   getMemberTrainDays,
   getTrainDays,
   passConductors,
@@ -9,6 +18,9 @@ import {
   swapConductors,
   undoPass,
 } from "@/data/train-days";
+import { TRAIN_TRACKER_ID } from "@/lib/trackers";
+import { TrackerModel } from "@/models/tracker";
+import { TrackerMemberModel } from "@/models/tracker-member";
 import { TrainDayModel } from "@/models/train-day";
 import { setupTestDatabase } from "../../test/database";
 
@@ -154,6 +166,108 @@ describe("train days", () => {
     await expect(set([FIRST], NOBODY)).rejects.toThrow("does not exist");
     await expect(pass(FIRST, [ann, NOBODY])).rejects.toThrow("does not exist");
     expect(await getTrainDays("2026-12")).toEqual([]);
+  });
+});
+
+describe("the train conductor tracker", () => {
+  beforeEach(async () => {
+    await TrackerModel.deleteMany({});
+    await TrackerModel.create([
+      { _id: TRAIN_TRACKER_ID, name: "Train conductor", kind: "generic", icon: "train", type: "date" },
+    ] as never);
+  });
+
+  const record = async (id: string) => (await getTracker(TRAIN_TRACKER_ID))!.records.get(id);
+  const tracked = async () =>
+    Object.fromEntries(
+      await Promise.all(
+        Object.entries({ ann, bob, cid, dee }).map(async ([name, id]) => {
+          const found = await record(id);
+          return [name, found && !found.removed ? found.dates : null];
+        }),
+      ),
+    );
+  const nobody = { ann: null, bob: null, cid: null, dee: null };
+
+  it("tracks everyone assigned, once per day", async () => {
+    await set([FIRST, SECOND], ann, bob);
+    await set([FIRST], ann, bob);
+    expect(await tracked()).toEqual({ ...nobody, ann: [SECOND, FIRST], bob: [SECOND, FIRST] });
+    expect((await record(ann))?.log).toHaveLength(2);
+  });
+
+  it("moves the day when a conductor is replaced", async () => {
+    await set([FIRST], ann, bob);
+    await set([FIRST], ann, cid);
+    expect(await tracked()).toEqual({ ...nobody, ann: [FIRST], cid: [FIRST] });
+    expect(await record(bob)).toMatchObject({
+      removed: true,
+      log: [
+        { change: -1, date: FIRST },
+        { change: 1, date: FIRST },
+      ],
+    });
+  });
+
+  it("exchanges the days of a swap", async () => {
+    await set([FIRST], ann, bob);
+    await set([SECOND], cid);
+    await swapConductors({ date: FIRST, memberId: ann }, { date: SECOND, memberId: cid });
+    expect(await tracked()).toEqual({ ...nobody, ann: [SECOND], bob: [FIRST], cid: [FIRST] });
+    expect((await record(ann))?.log).toMatchObject([
+      { change: 1, date: SECOND },
+      { change: -1, date: FIRST },
+      { change: 1, date: FIRST },
+    ]);
+  });
+
+  it("follows a pass to the receiver, and back when it is undone", async () => {
+    await set([FIRST], ann, bob);
+    await pass(FIRST, [ann, cid], [bob, null]);
+    expect(await tracked()).toEqual({ ...nobody, bob: [FIRST], cid: [FIRST] });
+    await undoPass([FIRST]);
+    expect(await tracked()).toEqual({ ...nobody, ann: [FIRST], bob: [FIRST] });
+  });
+
+  it("clears only the removed days", async () => {
+    await set([FIRST, SECOND], ann);
+    await removeConductors([FIRST]);
+    expect(await tracked()).toEqual({ ...nobody, ann: [SECOND] });
+    await removeConductors([SECOND]);
+    expect(await tracked()).toEqual(nobody);
+    expect((await record(ann))?.log).toHaveLength(4);
+  });
+
+  it("changes neither the calendar nor the tracker if one of them fails", async () => {
+    await set([FIRST], ann);
+    const write = vi.spyOn(TrackerMemberModel, "bulkWrite").mockRejectedValueOnce(new Error("down"));
+    await expect(set([FIRST], bob)).rejects.toThrow("down");
+    write.mockRestore();
+    expect(await getTrainDays("2026-12")).toEqual([day(FIRST, [ann, null])]);
+    expect(await tracked()).toEqual({ ...nobody, ann: [FIRST] });
+  });
+
+  it("can be renamed, but stays generic", async () => {
+    const change = { id: TRAIN_TRACKER_ID, name: "Conductor", icon: "crown" } as const;
+    expect(await updateTracker({ ...change, kind: "positive" })).toBe(true);
+    expect((await getTracker(TRAIN_TRACKER_ID))?.tracker).toMatchObject({
+      name: "Conductor",
+      icon: "crown",
+      kind: "generic",
+    });
+  });
+
+  it("cannot be deleted or changed by hand", async () => {
+    await set([FIRST], ann);
+    for (const change of [
+      () => deleteTracker(TRAIN_TRACKER_ID),
+      () => attachTracker(TRAIN_TRACKER_ID, bob, FIRST),
+      () => trackMembers(TRAIN_TRACKER_ID, [bob], FIRST),
+      () => changeDate(TRAIN_TRACKER_ID, ann, FIRST, false),
+      () => removeTracker(TRAIN_TRACKER_ID, ann),
+    ])
+      await expect(change()).rejects.toThrow("train calendar");
+    expect(await tracked()).toEqual({ ...nobody, ann: [FIRST] });
   });
 });
 

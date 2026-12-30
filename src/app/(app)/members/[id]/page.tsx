@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/page-header";
+import { RankBadge } from "@/components/rank-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getMembers } from "@/data/members";
 import { getMemberTrackers } from "@/data/trackers";
+import { ROLE_TITLES } from "@/lib/roles";
 import { serverDate } from "@/lib/time";
 import { KIND_DETAILS, TRACKER_KINDS, isAutomatic } from "@/lib/trackers";
 import { AttachDialog } from "./attach-dialog";
@@ -38,15 +40,24 @@ async function MemberContent({ params }: { params: Params }) {
   const today = serverDate(new Date());
   return (
     <>
-      <PageHeader title={member.name} description={member.role} />
-      <div className="flex max-w-3xl flex-col gap-8">
-        <div>
+      <PageHeader
+        title={member.name}
+        description={
+          <span className="flex items-center gap-2">
+            <RankBadge role={member.role} />
+            {ROLE_TITLES[member.role]}
+          </span>
+        }
+        className="max-w-3xl"
+        actions={
           <AttachDialog
             member={member}
             trackers={manual.flatMap(({ tracker, record }) => (record ? [] : [tracker]))}
             today={today}
           />
-        </div>
+        }
+      />
+      <div className="flex max-w-3xl flex-col gap-8">
         {attached.length === 0 && manual.length === 0 ? (
           <p className="text-muted-foreground">
             There are no trackers to attach yet. Add one on the{" "}
@@ -66,7 +77,7 @@ async function MemberContent({ params }: { params: Params }) {
             return (
               rows.length > 0 && (
                 <section key={kind}>
-                  <h2 className="mb-2 flex items-center gap-2 text-xl font-[650]">
+                  <h2 className="mb-2 flex items-center gap-2 text-xl font-semibold">
                     <Icon className="size-5 shrink-0" aria-hidden />
                     {label}
                   </h2>
@@ -85,7 +96,6 @@ function MemberSkeleton() {
   return (
     <div aria-hidden className="flex max-w-3xl flex-col gap-8">
       <Skeleton className="h-14 w-64" />
-      <Skeleton className="h-11 w-36 md:h-9" />
       <Skeleton className="h-64" />
     </div>
   );

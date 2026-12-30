@@ -11,6 +11,7 @@ import type { Member } from "@/data/members";
 import type { TrainDay } from "@/data/train-days";
 import { formatDay, fromLocalDate, shiftDay, shiftMonth, toLocalDate, weekdayOf } from "@/lib/calendar";
 import { showToast } from "@/lib/toast";
+import { WEEKDAYS } from "@/lib/time";
 import { MAX_TRAIN_DAYS, trainHref, type NamedTrainDay } from "@/lib/train";
 import { cn } from "@/lib/utils";
 import { TrainActions } from "./train-actions";
@@ -71,13 +72,14 @@ export function TrainCalendar({
             onSelect={select}
             weekStartsOn={1}
             hideNavigation
+            formatters={{ formatWeekdayName: (day) => WEEKDAYS[(day.getDay() + 6) % 7] }}
             className="p-0"
             classNames={{
               root: "w-full",
               month_caption: "sr-only",
               month_grid: "w-full table-fixed border-collapse",
               weekdays: "",
-              weekday: "py-2 text-sm font-normal text-muted-foreground",
+              weekday: "px-2 py-2 text-left text-sm font-normal text-muted-foreground",
               week: "",
               day: "border p-0",
               today: "",
@@ -109,7 +111,7 @@ function MonthNav({
   const href = (to?: string) => trainHref({ month: to, member: searchedId });
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <h2 className="mr-auto text-xl font-[650]" aria-live="polite">
+      <h2 className="mr-auto text-xl font-semibold" aria-live="polite">
         {formatDay(`${month}-01`, { month: "long", year: "numeric" })}
       </h2>
       <div className="flex gap-2">
@@ -196,7 +198,7 @@ function TrainDayButton({
       <span className="flex w-full items-center justify-between">
         <span
           className={cn(
-            "min-w-6 rounded-sm px-1 text-center tabular-nums",
+            "rounded-sm px-1 tabular-nums",
             modifiers.today && "bg-now font-semibold text-now-foreground",
           )}
         >

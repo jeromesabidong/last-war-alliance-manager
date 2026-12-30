@@ -101,8 +101,8 @@ async function TrackerContent({ params }: { params: Params }) {
           )}
         </div>
         <section className="min-w-0">
-          <h2 className="text-xl font-[650]">Log</h2>
-          <p className="mb-2 text-sm text-muted-foreground">Times are in server time.</p>
+          <h2 className="text-xl font-semibold">Log</h2>
+          <p className="mb-2 text-sm text-muted-foreground">Server time</p>
           <TrackerLog changes={log} className="max-h-120 border-y text-sm" />
         </section>
       </div>

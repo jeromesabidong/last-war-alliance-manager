@@ -11,7 +11,7 @@ export function DeleteTracker({ tracker }: { tracker: Tracker }) {
   const router = useRouter();
   return (
     <RemoveDialog
-      trigger={<Button variant="destructive" />}
+      trigger={<Button variant="destructive-ghost" />}
       title="Delete tracker?"
       description={`Deletes ${tracker.name} with every member's records and the log. This cannot be undone.`}
       label="Delete tracker"

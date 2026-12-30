@@ -32,37 +32,40 @@ export function TrackerList({
         <AccordionItem key={tracker.id} value={tracker.id}>
           <div className="flex items-center gap-2 py-1">
             <div className="min-w-0 flex-1">
-              <AccordionTrigger className="min-h-11 min-w-0 items-center gap-2">
+              <AccordionTrigger className="min-h-11 min-w-0 items-center gap-2 md:min-h-9">
                 <span className="flex min-w-0 items-center gap-2">
                   <TrackerIcon name={tracker.icon} />
                   <span className="min-w-0 wrap-anywhere">{tracker.name}</span>
                 </span>
               </AccordionTrigger>
             </div>
-            {tracker.type === "count" ? (
-              <CountControl memberId={member.id} tracker={tracker} count={record.count} />
-            ) : (
-              <>
-                <span className="shrink-0 font-bold tabular-nums">
-                  {countOf(record.dates.length, "day")}
-                </span>
-                {!isAutomatic(tracker) && (
-                  <DateDialog
-                    memberId={member.id}
-                    tracker={tracker}
-                    dates={record.dates}
-                    today={today}
-                  />
-                )}
-              </>
-            )}
+            {/* One width for every kind of control, so the arrows line up. */}
+            <div className="flex shrink-0 items-center justify-end gap-2 md:w-44">
+              {tracker.type === "count" ? (
+                <CountControl memberId={member.id} tracker={tracker} count={record.count} />
+              ) : (
+                <>
+                  <span className="shrink-0 font-semibold tabular-nums">
+                    {countOf(record.dates.length, "day")}
+                  </span>
+                  {!isAutomatic(tracker) && (
+                    <DateDialog
+                      memberId={member.id}
+                      tracker={tracker}
+                      dates={record.dates}
+                      today={today}
+                    />
+                  )}
+                </>
+              )}
+            </div>
           </div>
           <AccordionContent className="flex flex-col gap-4">
             {tracker.type === "date" && (
               <TrackerDates member={member} tracker={tracker} dates={record.dates} today={today} />
             )}
             <section>
-              <h3 className="font-bold">Log (server time)</h3>
+              <h3 className="font-semibold">Log (server time)</h3>
               <TrackerLog changes={record.log} />
             </section>
             {isAutomatic(tracker) ? (

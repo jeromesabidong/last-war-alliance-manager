@@ -45,7 +45,7 @@ export function CountControl({
       >
         <Minus aria-hidden />
       </Button>
-      <output className="min-w-11 px-1 text-center text-base font-bold tabular-nums">{shown}</output>
+      <output className="min-w-11 px-1 text-center text-base font-semibold tabular-nums">{shown}</output>
       <Button variant="outline" size="icon" aria-label="Add 1" onClick={() => change(1)}>
         <Plus aria-hidden />
       </Button>

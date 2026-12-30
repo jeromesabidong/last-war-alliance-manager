@@ -28,9 +28,10 @@ export default function TrainConductorsPage({ searchParams }: { searchParams: Se
       </Link>
       <PageHeader
         title="Train conductors"
-        description={`Select up to ${MAX_TRAIN_DAYS} days to set who conducts the train. Days follow server time.`}
+        description={`Select up to ${MAX_TRAIN_DAYS} days, then choose an action. Days follow server time.`}
+        actions={<HowToUse />}
+        className="max-w-7xl"
       />
-      <HowToUse />
       <Suspense fallback={<TrainCalendarSkeleton />}>
         <TrainConductorsContent searchParams={searchParams} />
       </Suspense>

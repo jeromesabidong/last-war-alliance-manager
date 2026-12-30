@@ -2,6 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { RankBadge } from "@/components/rank-badge";
 import { RemoveTracker } from "@/components/remove-tracker";
 import { TrackerDates } from "@/components/tracker-dates";
 import {
@@ -10,7 +11,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import type { Member } from "@/data/members";
 import type { Tracker, TrackerRecord } from "@/data/trackers";
@@ -37,7 +37,7 @@ export function MemberRecords({
           <li key={member.id} className="flex items-center gap-2 py-1">
             <Link
               href={`/members/${member.id}`}
-              className="flex min-h-11 min-w-0 flex-1 items-center py-2 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+              className="flex min-h-11 min-w-0 flex-1 items-center py-1 outline-none md:min-h-9 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
             >
               <Summary member={member} value={String(record.count)} />
             </Link>
@@ -56,10 +56,9 @@ export function MemberRecords({
           <AccordionContent className="flex flex-col gap-4">
             <TrackerDates member={member} tracker={tracker} dates={record.dates} today={today} />
             <div className="flex flex-wrap gap-2">
-              {/* The accordion underlines links in its content, which this button should not have. */}
               <Link
                 href={`/members/${member.id}`}
-                className={cn(buttonVariants({ variant: "outline" }), "no-underline!")}
+                className={cn(buttonVariants({ variant: "outline" }))}
               >
                 <ArrowRight data-icon="inline-start" aria-hidden />
                 Open member<span className="sr-only">: {member.name}</span>
@@ -77,8 +76,8 @@ function Summary({ member, value }: { member: Member; value: string }) {
   return (
     <span className="flex min-w-0 flex-1 items-center gap-2">
       <span className="min-w-0 wrap-anywhere">{member.name}</span>
-      <Badge variant="outline">{member.role}</Badge>
-      <span className="ml-auto shrink-0 font-bold tabular-nums">{value}</span>
+      <RankBadge role={member.role} />
+      <span className="ml-auto shrink-0 font-semibold tabular-nums">{value}</span>
     </span>
   );
 }

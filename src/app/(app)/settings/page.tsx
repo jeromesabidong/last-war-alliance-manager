@@ -14,17 +14,17 @@ export default function SettingsPage() {
       <PageHeader title="Settings" />
       <div className="flex flex-col gap-8">
         <section>
-          <h2 className="mb-4 text-xl font-[650]">Alliance</h2>
+          <h2 className="mb-4 text-xl font-semibold">Alliance</h2>
           <Suspense fallback={<SettingsFormSkeleton />}>
             <SettingsContent />
           </Suspense>
         </section>
         <section className="max-w-xl">
-          <h2 className="text-xl font-[650]">Alliance Duel (VS)</h2>
+          <h2 className="text-xl font-semibold">Alliance Duel (VS)</h2>
           <p className="mt-1 mb-2 text-sm text-muted-foreground">
-            The details shown for each day on the dashboard.
+            The details shown for each day on the dashboard and Events
           </p>
-          <Suspense fallback={<Skeleton className="h-112 md:h-96" />}>
+          <Suspense fallback={<Skeleton className="h-96 md:h-80" />}>
             <DuelDayList />
           </Suspense>
         </section>
@@ -59,7 +59,7 @@ async function DuelDayList() {
   return (
     <ul>
       {days.map((day) => (
-        <li key={day.weekday} className="flex items-center gap-4 border-b py-2">
+        <li key={day.weekday} className="flex items-center gap-4 border-b py-1">
           <span className="w-10 shrink-0 text-muted-foreground">{day.weekday}</span>
           <span className="min-w-0 flex-1 text-base wrap-anywhere">{day.theme}</span>
           <DuelDayDialog day={day} />

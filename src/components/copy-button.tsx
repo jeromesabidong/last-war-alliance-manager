@@ -7,11 +7,13 @@ import { showToast } from "@/lib/toast";
 /** Copies plain text, such as an announcement to paste into the game. */
 export function CopyButton({
   text,
+  label,
   about,
   copied,
   className,
 }: {
   text: string;
+  label: string;
   /** What the details are about, for screen readers. */
   about: string;
   /** Shown once it worked. */
@@ -31,7 +33,8 @@ export function CopyButton({
   return (
     <Button variant="outline" onClick={copy} className={className}>
       <Copy data-icon="inline-start" aria-hidden />
-      Copy details<span className="sr-only"> for {about}</span>
+      {label}
+      <span className="sr-only"> for {about}</span>
     </Button>
   );
 }

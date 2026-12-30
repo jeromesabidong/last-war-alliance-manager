@@ -11,7 +11,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-2 border-b p-2 md:hidden">
           <SidebarTrigger size="icon" aria-label="Open navigation" />
-          <div className="flex min-w-0 flex-1 font-bold">
+          <div className="flex min-w-0 flex-1 font-semibold">
             <AllianceName />
           </div>
         </header>

@@ -32,7 +32,7 @@ export function DuelDayDialog({ day }: { day: DuelDay }) {
   return (
     // A stray tap outside must not throw away a long edit.
     <Dialog open={open} onOpenChange={setOpen} disablePointerDismissal>
-      <DialogTrigger render={<Button variant="outline" />}>
+      <DialogTrigger render={<Button variant="ghost" />}>
         <Pencil data-icon="inline-start" aria-hidden />
         Edit<span className="sr-only"> {day.weekday}</span>
       </DialogTrigger>
@@ -85,7 +85,7 @@ function DuelDayForm({ day, onSaved }: { day: DuelDay; onSaved: () => void }) {
       <Field {...field("prepare")} label="Prepare" multiline />
       <Field {...field("steps")} label="On the day" multiline />
       <fieldset>
-        <legend className="text-base font-bold">Best time</legend>
+        <legend className="text-base font-semibold">Best time</legend>
         <p className="mb-4 text-muted-foreground">
           The matching Arms Race event. Hours are in server time, from 0 to 24.
         </p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
+import { RankBadge } from "@/components/rank-badge";
 import {
   Combobox,
   ComboboxChip,
@@ -103,7 +103,7 @@ function MemberOptions({ isDisabled }: { isDisabled?: (member: Member) => boolea
         {(member: Member) => (
           <ComboboxItem key={member.id} value={member} disabled={isDisabled?.(member)}>
             <span className="min-w-0 flex-1 wrap-anywhere">{member.name}</span>
-            <Badge variant="outline">{member.role}</Badge>
+            <RankBadge role={member.role} />
           </ComboboxItem>
         )}
       </ComboboxList>

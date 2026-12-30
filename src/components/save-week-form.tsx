@@ -28,13 +28,15 @@ export function SaveWeekForm({
   const isSaveWeek = saveWeek === week;
 
   return (
-    <form action={action}>
-      <p role="status" className="text-title font-bold text-balance">
-        {isSaveWeek ? "Yes - Let's Save Up" : "Go All Out!"}
+    <form action={action} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <div>
+      <p role="status" className="text-xl font-semibold">
+        {isSaveWeek ? "Save up" : "Go all out"}
       </p>
-      <p className="text-muted-foreground tabular-nums">{weekRange(week)}</p>
+      <p className="text-sm text-muted-foreground tabular-nums">{weekRange(week)}</p>
+      </div>
       <input type="hidden" name="saveWeek" value={isSaveWeek ? "" : "yes"} />
-      <Button type="submit" variant="outline" disabled={pending} className="mt-4">
+      <Button type="submit" variant="outline" disabled={pending}>
         {isSaveWeek ? (
           <Undo2 data-icon="inline-start" aria-hidden />
         ) : (

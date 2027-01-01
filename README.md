@@ -70,6 +70,10 @@ Add components with `npx shadcn@latest add <name>`. Some files in `src/component
 
 Push to GitHub and import the repo in Vercel (zero config).
 
+Set the variables from `.env.example` in Vercel, with `MONGODB_URI` and `MONGODB_DB` pointing at Atlas. They must be available to the Production environment at build time, and Atlas must accept connections from Vercel.
+
+Production builds apply pending migrations, which also add the default data, before building (`vercel-build` in `package.json`). If a migration fails, the deploy stops. Preview builds never run migrations.
+
 ## Auth
 
 Single shared password. Copy `.env.example` to `.env.local` and set `APP_PASSWORD` and `SESSION_SECRET`.

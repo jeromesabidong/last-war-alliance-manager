@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { logout } from "@/app/login/actions";
+import { SupportDialog } from "@/components/support-dialog";
 import {
   Sidebar,
   SidebarContent,
@@ -30,6 +31,7 @@ export function AppSidebar({ allianceName }: { allianceName: ReactNode }) {
         </nav>
       </SidebarContent>
       <SidebarFooter>
+        <SupportDialog />
         <form action={logout}>
           <SidebarMenuButton type="submit">
             <LogOut aria-hidden />

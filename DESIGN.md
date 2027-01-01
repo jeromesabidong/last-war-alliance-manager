@@ -75,7 +75,7 @@ Nothing goes below 14 px. Use sentence case everywhere, keep prose under 70 char
 │ Events    │ ┌─────┬─────┬─────┬─────┬─────┬─────┬───┐ │
 │ Trackers  │ │ Mon │ Tue │▓Wed▓│ Thu │ Fri │ Sat │Sun│ │
 │ Settings  │ └─────┴─────┴─────┴─────┴─────┴─────┴───┘ │
-│           │ Alliance Duel day 3: Age of science      │
+│ Support me│ Alliance Duel day 3: Age of science      │
 │ Log out   │ ──────━━━━━━──────────┃now───────        │
 └───────────┴──────────────────────────────────────────┘
 ```

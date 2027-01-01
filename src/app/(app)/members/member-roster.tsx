@@ -73,7 +73,7 @@ export function MemberRoster({ members }: { members: Member[] }) {
       </p>
       {members.length === 0 ? (
         <p className="text-muted-foreground">
-          No members yet. Add your first member to start the roster.
+          No members yet. Add your first member or import a CSV file to start the roster.
         </p>
       ) : (
         <Accordion

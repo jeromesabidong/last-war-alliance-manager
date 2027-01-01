@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { addMember, getMembers, updateMember } from "@/data/members";
+import { addMember, addMembers, getMembers, updateMember } from "@/data/members";
 import { MemberModel } from "@/models/member";
 import { setupTestDatabase } from "../../test/database";
 
@@ -28,6 +28,26 @@ describe("members", () => {
     expect(await addMember({ name: "Ace", role: "R1" })).toBe(true);
     expect(await addMember({ name: "ace", role: "R5" })).toBe(false);
     expect(await getMembers()).toMatchObject([{ name: "Ace", role: "R1" }]);
+  });
+
+  it("adds many members and leaves those already on the roster as they are", async () => {
+    await addMember({ name: "Ace", role: "R5" });
+
+    expect(
+      await addMembers([
+        { name: "ace", role: "R1" },
+        { name: "Bob", role: "R4" },
+        { name: "Стража", role: "R2" },
+      ]),
+    ).toBe(2);
+    expect(await addMembers([{ name: "Bob", role: "R1" }])).toBe(0);
+    expect(await addMembers([{ name: "Cat", role: "R1" }])).toBe(1);
+    expect((await getMembers()).map(({ name, role }) => [name, role])).toEqual([
+      ["Ace", "R5"],
+      ["Bob", "R4"],
+      ["Стража", "R2"],
+      ["Cat", "R1"],
+    ]);
   });
 
   it("replaces the role when a member is promoted or reassigned", async () => {

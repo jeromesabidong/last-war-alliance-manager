@@ -74,3 +74,6 @@ Push to GitHub and import the repo in Vercel (zero config).
 
 Single shared password. Copy `.env.example` to `.env.local` and set `APP_PASSWORD` and `SESSION_SECRET`.
 Set `DEBUG_MODE=true` to skip login during local development (default `false`; never enable in production).
+
+The login page is protected by [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/). `.env.example` has test keys that always pass, for local development only.
+For production, create a widget in the Cloudflare dashboard, add your domain to it, and set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in Vercel. The site key is fixed at build time, so redeploy after changing it.

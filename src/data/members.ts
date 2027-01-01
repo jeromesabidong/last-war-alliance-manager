@@ -1,5 +1,5 @@
 import "server-only";
-import { writeUnique } from "@/data/write-unique";
+import { DUPLICATE_KEY, writeUnique } from "@/data/write-unique";
 import { requireSession } from "@/lib/auth";
 import { connectDb } from "@/lib/db";
 import type { Role } from "@/lib/roles";
@@ -23,6 +23,24 @@ export async function addMember({ name, role }: Omit<Member, "id">): Promise<boo
   await requireSession();
   await connectDb();
   return writeUnique(() => MemberModel.create({ name, role }));
+}
+
+/** Skips names that are already used, ignoring case. Returns how many members were added. */
+export async function addMembers(members: Omit<Member, "id">[]): Promise<number> {
+  await requireSession();
+  await connectDb();
+  try {
+    // Unordered, so a name that is already used does not stop the rest.
+    await MemberModel.insertMany(
+      members.map(({ name, role }) => ({ name, role })),
+      { ordered: false, throwOnValidationError: true },
+    );
+    return members.length;
+  } catch (error) {
+    const { writeErrors } = error as { writeErrors?: { code?: unknown }[] };
+    if (!writeErrors?.length || writeErrors.some(({ code }) => code !== DUPLICATE_KEY)) throw error;
+    return members.length - writeErrors.length;
+  }
 }
 
 /** Returns false if another member already has this name, ignoring case. */

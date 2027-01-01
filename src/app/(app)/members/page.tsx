@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { ImportMembersDialog } from "@/components/import-members-dialog";
 import { MemberDialog } from "@/components/member-dialog";
 import { PageHeader } from "@/components/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -11,7 +12,12 @@ export default function MembersPage() {
       <PageHeader
         title="Members"
         description="Open a member to log their trackers"
-        actions={<MemberDialog />}
+        actions={
+          <>
+            <ImportMembersDialog />
+            <MemberDialog />
+          </>
+        }
         className="max-w-3xl"
       />
       <Suspense fallback={<MemberRosterSkeleton />}>

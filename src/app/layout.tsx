@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Sofia_Sans, Sofia_Sans_Condensed } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const sofiaSans = Sofia_Sans({
@@ -24,7 +25,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${sofiaSans.variable} ${sofiaSansCondensed.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex">{children}</body>
+      <body className="min-h-full flex">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
